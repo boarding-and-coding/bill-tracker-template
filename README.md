@@ -117,3 +117,7 @@ Java 11 or newer.
 
 All data lives under `users/{uid}/` in Firestore: `settings/profile`, `bills/{id}`, `payments/`,
 `statements/`, and `overrides/`. See `CLAUDE.md` for more on the forecast rules and the data model.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
