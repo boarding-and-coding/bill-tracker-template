@@ -1,0 +1,20 @@
+rules_version = '2';
+
+// Single-user app: each user can only touch their own subtree, and only
+// allowlisted Google accounts can sign in and write at all. Without the
+// allowlist, anyone with a Google account could create data in your project.
+//
+// >>> Replace the address below with the Google account you sign in with. <<<
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAllowed() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email in ['YOUR_GOOGLE_ACCOUNT@gmail.com'];
+    }
+
+    match /users/{uid}/{document=**} {
+      allow read, write: if isAllowed() && request.auth.uid == uid;
+    }
+  }
+}
